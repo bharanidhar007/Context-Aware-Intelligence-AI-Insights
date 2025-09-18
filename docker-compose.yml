@@ -1,0 +1,49 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: manufacturing
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    command: ['postgres', '-c', 'shared_buffers=256MB']
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+  django:
+    build: ./backend
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2
+    volumes:
+      - ./backend/:/app
+    ports:
+      - '8000:8000'
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - db
+      - redis
+  celery_worker:
+    build: ./backend
+    command: celery -A config.celery_app worker --loglevel=info
+    volumes:
+      - ./backend/:/app
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - db
+      - redis
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend/:/app
+    ports:
+      - '3000:3000'
+    env_file:
+      - ./frontend/.env.example
+volumes:
+  pgdata:

@@ -1,0 +1,17 @@
+Django>=4.2
+djangorestframework
+psycopg2-binary
+python-dotenv
+langchain>=0.0.300
+openai
+pgvector
+sqlalchemy
+pandas
+gunicorn
+dj-database-url
+celery[redis]
+requests
+beautifulsoup4
+playwright; platform_system!='Windows'
+sqlglot
+python-dotenv

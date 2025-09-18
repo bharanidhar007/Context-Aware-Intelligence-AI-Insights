@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+langchain>=0.0.300
+openai
+pgvector
+pandas
+python-dotenv
+sqlglot
+requests
